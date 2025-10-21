@@ -10,6 +10,11 @@ class DatabaseService {
 
   DatabaseService._init();
 
+  // Provide an explicit initializer for app startup
+  Future<void> initDatabase() async {
+    await database;
+  }
+
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDB('student_finance.db');
@@ -275,8 +280,11 @@ class DatabaseService {
       SELECT SUM(amount) as total FROM expenses 
       WHERE date BETWEEN ? AND ?
     ''', [start.toIso8601String(), end.toIso8601String()]);
-    
-    return result.first['total'] as double? ?? 0.0;
+
+    final dynamic value = result.first['total'];
+    if (value == null) return 0.0;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value.toString()) ?? 0.0;
   }
 
   Future<Map<String, double>> getExpensesByCategoryInRange(DateTime start, DateTime end) async {
@@ -286,10 +294,17 @@ class DatabaseService {
       WHERE date BETWEEN ? AND ?
       GROUP BY category
     ''', [start.toIso8601String(), end.toIso8601String()]);
-    
+
     final Map<String, double> categoryTotals = {};
     for (final row in result) {
-      categoryTotals[row['category'] as String] = row['total'] as double;
+      final String category = row['category'] as String;
+      final dynamic value = row['total'];
+      final double total = value == null
+          ? 0.0
+          : value is num
+              ? value.toDouble()
+              : (double.tryParse(value.toString()) ?? 0.0);
+      categoryTotals[category] = total;
     }
     return categoryTotals;
   }

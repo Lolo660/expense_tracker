@@ -4,6 +4,10 @@ import 'package:student_finance_tracker/providers/expense_provider.dart';
 import 'package:student_finance_tracker/providers/budget_provider.dart';
 import 'package:student_finance_tracker/providers/savings_provider.dart';
 import 'package:student_finance_tracker/screens/home_screen.dart';
+import 'package:student_finance_tracker/screens/expenses_screen.dart';
+import 'package:student_finance_tracker/screens/budgets_screen.dart';
+import 'package:student_finance_tracker/screens/savings_screen.dart';
+import 'package:student_finance_tracker/screens/reports_screen.dart';
 import 'package:student_finance_tracker/services/database_service.dart';
 import 'package:student_finance_tracker/services/notification_service.dart';
 
