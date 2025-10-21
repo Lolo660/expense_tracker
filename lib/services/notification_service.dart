@@ -123,15 +123,14 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    await _notifications.zonedSchedule(
+    // Use schedule instead of zonedSchedule to avoid timezone plugin requirements
+    await _notifications.schedule(
       2,
       title,
       body,
       scheduledDate,
       details,
       androidAllowWhileIdle: true,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
       payload: payload,
     );
   }

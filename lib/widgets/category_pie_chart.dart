@@ -46,9 +46,6 @@ class CategoryPieChart extends StatelessWidget {
         sectionsSpace: 2,
         startDegreeOffset: -90,
         pieTouchData: PieTouchData(
-          touchCallback: (FlTouchEvent event, pieTouchResponse) {
-            // Handle touch events if needed
-          },
           enabled: true,
         ),
         borderData: FlBorderData(
@@ -57,18 +54,6 @@ class CategoryPieChart extends StatelessWidget {
             color: Colors.grey[300]!,
             width: 1,
           ),
-        ),
-        gridData: FlGridData(show: false),
-        title: PieChartTitle(
-          title: Text(
-            'Total: \$${total.toStringAsFixed(2)}',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-          ),
-          positionPercentageOffset: 0.5,
         ),
       ),
     );
